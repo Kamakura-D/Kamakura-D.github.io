@@ -500,73 +500,150 @@ a.tag:hover {
 }
 
 /* =========================================================
-   Timeline
+   Timeline: years as a scale, durations as parallel rules
    ========================================================= */
-.timeline ul {
-  list-style-type: none;
-  border-left: 2px solid var(--border);
-  padding: 8px 4px;
-  margin-left: 4px;
+.career-scale {
+  width: min(560px, 100%);
+  margin-top: 36px;
+  margin-left: max(0px, calc(50% - 326px));
 }
-.timeline ul li {
-  padding: 16px 16px 16px 22px;
+.career-scale-body {
   position: relative;
-  border-radius: var(--radius-sm);
-  transition: background-color 0.25s;
+  padding-left: 92px;
 }
-.timeline ul li span {
-  display: inline-block;
-  color: #ffffff;
-  background: linear-gradient(135deg, var(--accent), var(--accent-light));
-  border-radius: 999px;
-  padding: 3px 14px;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  text-align: center;
+.career-scale-plot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
 }
-.timeline ul li .content h3 {
+.career-scale-ruler {
+  stroke: var(--border-strong);
+  stroke-width: 1;
+  fill: none;
+}
+.career-scale-tick {
+  stroke: var(--text-muted);
+  stroke-width: 1;
+}
+.career-scale-year {
+  fill: var(--text-muted);
+  font-family: Inter, "Noto Sans JP", sans-serif;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.career-scale-line {
+  stroke: var(--text-muted);
+  stroke-width: 1.25;
+  fill: none;
+}
+.career-scale-line.is-current {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+.career-scale-node {
+  fill: var(--bg-section);
+  stroke: var(--text-muted);
+  stroke-width: 1.25;
+}
+.career-scale-node.is-current {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+.career-scale-dot {
+  fill: var(--text-muted);
+}
+.career-scale-stem {
+  stroke: var(--text-muted);
+  stroke-width: 1;
+  fill: none;
+}
+.career-scale-line,
+.career-scale-stem,
+.career-scale-node,
+.career-scale-dot {
+  transition: stroke 0.2s ease, fill 0.2s ease;
+}
+.career-mark.is-hot {
+  filter: drop-shadow(0 0 4px var(--accent));
+}
+.career-mark.is-hot .career-scale-line,
+.career-mark.is-hot .career-scale-stem {
+  stroke: var(--accent);
+}
+.career-mark.is-hot .career-scale-node,
+.career-mark.is-hot .career-scale-dot {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+.career-entry h3 {
+  margin: 0;
   color: var(--text-primary);
-  font-size: 15.5px;
+  font-size: 16px;
   font-weight: 600;
-  padding-top: 8px;
-  margin-bottom: 2px;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  transition: color 0.2s ease, text-shadow 0.2s ease;
 }
-.timeline ul li .content h3 a {
+.career-entry.is-hot h3,
+.career-entry.is-hot h3 a {
+  color: var(--accent);
+  text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+.career-entry h3 a {
   color: inherit;
   text-decoration: none;
   border-bottom: 1px solid var(--border-strong);
-  transition: color 0.25s, border-color 0.25s;
 }
-.timeline ul li .content h3 a:hover {
+.career-entry h3 a:hover {
   color: var(--accent);
   border-bottom-color: var(--accent);
 }
-.timeline ul li .content p {
-  padding: 4px 0 6px 0;
-  font-size: 13.5px;
+.career-role {
+  margin: 8px 0 0;
   color: var(--text-secondary);
-  line-height: 1.65;
+  font-size: 12.5px;
+  line-height: 1.7;
 }
-.timeline ul li:before {
-  position: absolute;
-  content: '';
-  width: 11px;
-  height: 11px;
-  background-color: var(--bg-section);
-  border: 2px solid var(--accent);
-  border-radius: 50%;
-  left: -10.5px;
-  top: 26px;
-  transition: background-color 0.25s, transform 0.25s, box-shadow 0.25s;
+.career-period {
+  margin: 12px 0 0;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.015em;
 }
-.timeline ul li:hover {
-  background-color: var(--hover-bg);
+.career-entry {
+  padding: 18px 0 26px;
 }
-.timeline ul li:hover:before {
-  background-color: var(--accent);
-  transform: scale(1.15);
-  box-shadow: 0 0 0 4px rgba(14, 116, 144, 0.15);
+.career-entry.is-point h3 {
+  font-size: 15px;
+  font-weight: 500;
+}
+.career-entry.is-point {
+  padding-top: 14px;
+  padding-bottom: 18px;
+}
+.career-now,
+.career-end {
+  font-size: 11px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.career-now {
+  color: var(--accent);
+  letter-spacing: 0.025em;
+  padding: 6px 0 22px;
+}
+.career-end {
+  color: var(--text-muted);
+  padding: 3px 0 8px;
+}
+.career-year-anchor {
+  height: 32px;
 }
 
 /* =========================================================
@@ -843,7 +920,12 @@ a.tag:hover {
   .profile-split {
     grid-template-columns: 1fr;
   }
-  .timeline ul li .content h3 {
+  .career-scale {
+    width: 100%;
+    margin-top: 20px;
+    margin-left: 0;
+  }
+  .career-entry h3 {
     font-size: 15px;
   }
   .header_contents {
